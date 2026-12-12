@@ -1,5 +1,7 @@
 # one-file-office
 
+简体中文 · [English](README.en.md)
+
 **一个 HTML 文件，打开 Word、PDF、PPT。文件不出你的电脑。**
 
 双击就能用。不用装 Office，不用装 Python，不用联网，不用注册，不往任何服务器传东西。
@@ -97,21 +99,4 @@ python src/build_standalone.py
 
 MIT © 2026 qianchuan
 
----
-
-## English
-
-**One HTML file that opens Word, PDF and PowerPoint without uploading anything.**
-
-Double-click it. Drop a file in. Everything is parsed locally in your browser — no server, no install, no network, no account.
-
-- `.docx` — read, **edit the body text in place**, export to PDF
-- `.pdf` — read with lazy page rendering and a selectable text layer
-- `.pptx` — read with automatic 4:3 / 16:9 detection, fullscreen slideshow, export to PDF
-- Chinese / English UI, light / dark theme
-
-**What it is not:** not an Office replacement. Layout fidelity is "readable", not pixel-perfect. PPT animations are not played. Missing fonts get substituted when exporting PDF. Legacy `.doc` / `.xls` / `.ppt` are not supported, and neither is Excel.
-
-Build from source with `python src/build_standalone.py` (Python 3.8+, stdlib only).
-
-MIT © 2026 qianchuan
+[English](README.en.md) · 简体中文
