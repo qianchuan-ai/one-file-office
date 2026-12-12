@@ -8,7 +8,7 @@ Double-click it and it works. No Office install, no Python, no internet, no sign
 
 **[Download one-file-office.html](https://github.com/qianchuan-ai/one-file-office/releases/latest/download/one-file-office.html)** (3.4 MB)
 
-![Light theme](screenshots/light-zh.png)
+![Light theme](screenshots/light-en.png)
 
 ---
 
