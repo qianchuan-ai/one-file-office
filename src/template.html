@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<!--
+  one-file-office · 单文件本地文档查看器
+  Copyright (c) 2026 qianchuan
+
+  本文件以 MIT 许可证发布。第三方组件声明如下（各自保留原始版权与许可）：
+
+  · mammoth.js 1.13.0 — .docx 转 HTML  — BSD-2-Clause — Copyright (c) Michael Williamson
+    https://github.com/mwilliamson/mammoth.js
+  · PDF.js 3.11.174 — PDF 渲染与文字层 — Apache-2.0 — Copyright Mozilla Foundation
+    https://github.com/mozilla/pdf.js
+  · pptx-preview 1.0.7 — PPTX 渲染 — ISC — 作者 hit757（https://github.com/501351981/pptx-preview）
+    依据作者 README「自用商用均可」使用其 npm 发布的 dist 产物，
+    未修改、未反编译、未主张版权；PPTX 渲染能力归原作者所有。
+    源码授权需向原作者索取，本项目不包含其源码。
+
+  本文件不收集、不上传任何用户文件，所有解析均在浏览器本地完成。
+-->
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>one-file-office · 本地文档查看器</title>
+<link rel="icon" href="data:image/png;base64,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">
+<style>
+  :root {
+    --bg: #F7F8FA; --surface: #FFFFFF;
+    --line: #E9EBF0; --line-strong: #DDE1E9;
+    --ink: #1B1F27; --ink-2: #4A5160; --ink-3: #8A90A0;
+    --brand: #2B6EF6; --brand-ink: #1B57D6; --brand-soft: #EEF4FF;
+    --warn: #E8973A; --ok: #0F9D66; --ok-soft: #ECFDF5;
+    --chip: #F2F4F8; --hover: #F7F8FA; --hover-soft: #FBFCFE;
+    --line-hover: #CDD3DE; --scroll: #D5DAE3; --scroll-hover: #BFC6D2;
+    --table-head: #F6F7FA; --table-line: #E3E6ED; --code-bg: #F2F4F8;
+    --dirty-bg: #FFF7EA; --dirty-ink: #9A6516; --err: #C0392B;
+    --shadow-sm: 0 1px 2px rgba(16,24,40,.05);
+    --shadow-md: 0 1px 3px rgba(16,24,40,.05), 0 10px 28px rgba(16,24,40,.06);
+  }
+  html[data-theme="dark"] {
+    --bg: #101318; --surface: #181C23;
+    --line: #262B35; --line-strong: #333A47;
+    --ink: #E7EAF1; --ink-2: #A7AFBF; --ink-3: #6C7486;
+    --brand: #5B8DFF; --brand-ink: #7CA5FF; --brand-soft: #1A2740;
+    --warn: #E9AE5C; --ok: #35D399; --ok-soft: #132A22;
+    --chip: #232832; --hover: #22272F; --hover-soft: #1E232B;
+    --line-hover: #3B4351; --scroll: #333A47; --scroll-hover: #454D5E;
+    --table-head: #21262F; --table-line: #2C323D; --code-bg: #232832;
+    --dirty-bg: #33281A; --dirty-ink: #E7B36A; --err: #FF8172;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,.5);
+    --shadow-md: 0 1px 3px rgba(0,0,0,.45), 0 12px 30px rgba(0,0,0,.45);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei UI",
+                     "Microsoft YaHei", "PingFang SC", sans-serif;
+         background: var(--bg); color: var(--ink); display: flex; flex-direction: column;
+         -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+
+  .topbar { background: var(--surface); border-bottom: 1px solid var(--line);
+            display: flex; align-items: center; gap: 12px; padding: 11px 20px;
+            flex-wrap: wrap; row-gap: 8px; min-height: 58px; }
+  .logo { width: 30px; height: 30px; border-radius: 9px;
+          background: linear-gradient(140deg, #5A93FF, #2B6EF6);
+          color: #fff; display: flex; align-items: center; justify-content: center;
+          font-size: 15px; font-weight: 600; flex-shrink: 0;
+          box-shadow: 0 2px 8px rgba(43,110,246,.32); }
+  .title { font-size: 15.5px; font-weight: 600; color: var(--ink);
+           white-space: nowrap; flex-shrink: 0; letter-spacing: -.01em; }
+  .title small { font-weight: 400; color: var(--ink-3); font-size: 12px;
+                 margin-left: 8px; letter-spacing: 0; }
+  .fname-chip { background: var(--chip); color: var(--ink-2); border-radius: 8px;
+                padding: 5px 11px; font-size: 12.5px; max-width: 280px; min-width: 60px;
+                overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: none; }
+  .fname-chip.dirty { background: var(--dirty-bg); color: var(--dirty-ink);
+                      box-shadow: inset 3px 0 0 var(--warn); padding-left: 13px; }
+  .spacer { flex: 1; }
+  .topbar button.act { background: var(--surface); color: var(--ink-2);
+                       border: 1px solid var(--line-strong); padding: 0 14px; height: 34px;
+                       border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 500;
+                       font-family: inherit; white-space: nowrap; flex-shrink: 0;
+                       transition: background .15s, border-color .15s, color .15s;
+                       display: inline-flex; align-items: center; gap: 6px; }
+  .topbar button.act:hover { background: var(--hover); border-color: var(--line-hover); color: var(--ink); }
+  .topbar button.act:active { transform: translateY(.5px); }
+  .topbar button.act.primary { background: var(--brand); border-color: var(--brand); color: #fff;
+                               box-shadow: 0 1px 2px rgba(43,110,246,.28); }
+  .topbar button.act.primary:hover { background: var(--brand-ink); border-color: var(--brand-ink); }
+  .topbar button.act:disabled { opacity: .45; cursor: not-allowed; }
+  .hidden { display: none !important; }
+
+  .seg { display: inline-flex; background: var(--chip); border-radius: 9px; padding: 2px;
+         gap: 2px; flex-shrink: 0; }
+  .seg button { border: none; background: transparent; color: var(--ink-3); font-size: 12px;
+                font-weight: 600; padding: 5px 9px; border-radius: 7px; cursor: pointer;
+                font-family: inherit; line-height: 1.2; transition: background .15s, color .15s; }
+  .seg button:hover { color: var(--ink-2); }
+  .seg button.on { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm); }
+  .topbar button.act.icon { padding: 0; width: 34px; justify-content: center; font-size: 15px; }
+
+  main { flex: 1; overflow: auto; display: flex; flex-direction: column; align-items: center;
+         padding: 32px 20px 44px; background: var(--bg); }
+  main::-webkit-scrollbar { width: 12px; }
+  main::-webkit-scrollbar-track { background: transparent; }
+  main::-webkit-scrollbar-thumb { background: var(--scroll); border-radius: 8px;
+                                  border: 3px solid var(--bg); }
+  main::-webkit-scrollbar-thumb:hover { background: var(--scroll-hover); }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+           box-shadow: var(--shadow-md); width: 880px; max-width: 96vw; padding: 40px 48px;
+           flex: 0 0 auto; }
+  .panel.doc { min-height: 420px; }
+  .panel.wide { width: 1240px; max-width: 96vw; padding: 0; background: transparent;
+                border: none; box-shadow: none; min-height: 0; border-radius: 0; }
+  #content { color: var(--ink); font-size: 15px; line-height: 1.8; outline: none; }
+  #content h1 { text-align: center; font-size: 24px; font-weight: 600; margin: 4px 0 22px;
+                letter-spacing: -.01em; }
+  #content h2 { font-size: 18px; font-weight: 600; margin: 26px 0 10px; }
+  #content h3 { font-size: 15.5px; font-weight: 600; margin: 18px 0 8px; color: var(--ink-2); }
+  #content h4 { font-size: 14.5px; font-weight: 600; margin: 14px 0 6px; color: var(--ink-2); }
+  #content p { margin: 10px 0; font-size: 15px; line-height: 1.85; }
+  #content p.subtitle { text-align: center; color: var(--ink-3); margin-top: -14px; font-size: 14px; }
+  #content td p, #content th p { margin: 0; font-size: 14px; line-height: 1.6; }
+  #content ul, #content ol { padding-left: 22px; margin: 10px 0; }
+  #content li { margin: 5px 0; }
+  #content table { border-collapse: collapse; width: 100%; margin: 16px 0; font-size: 14px; }
+  #content td, #content th { border: 1px solid var(--table-line); padding: 9px 12px; }
+  #content th { background: var(--table-head); font-weight: 600; }
+  #content blockquote { border-left: 3px solid var(--line-strong); margin: 14px 0;
+                        padding: 2px 0 2px 14px; color: var(--ink-2); }
+  #content code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; font-size: .92em; }
+  #content a { color: var(--brand); }
+  #content img { max-width: 100%; height: auto; border-radius: 6px; }
+
+  .pdf-viewer { display: flex; flex-direction: column; gap: 18px;
+                max-width: 880px; margin: 0 auto; }
+  .pdf-page { position: relative; width: 100%; background: var(--surface); overflow: hidden;
+              border-radius: 4px;
+              box-shadow: 0 1px 3px rgba(16,24,40,.08), 0 10px 26px rgba(16,24,40,.08); }
+  .pdf-page canvas { display: block; width: 100%; height: auto; }
+  .pdf-page .ph { position: absolute; inset: 0; display: flex; align-items: center;
+                  justify-content: center; color: var(--ink-3); font-size: 13px; }
+  .textLayer { position: absolute; inset: 0; overflow: hidden; line-height: 1;
+               text-size-adjust: none; -webkit-text-size-adjust: none;
+               forced-color-adjust: none; transform-origin: 0 0; opacity: .22; }
+  .textLayer span, .textLayer br { color: transparent; position: absolute;
+               white-space: pre; cursor: text; transform-origin: 0% 0%; }
+  .textLayer ::selection { background: rgba(43,110,246,.28); }
+  #content .pptx-preview-wrapper { background: transparent !important;
+    overflow: visible !important; max-width: 100% !important;
+    height: auto !important; min-height: 0 !important; }
+  #content .pptx-preview-slide-wrapper { margin: 0 auto 20px !important;
+    overflow: hidden !important; max-width: 100% !important; border-radius: 4px !important;
+    box-shadow: 0 1px 3px rgba(16,24,40,.08), 0 10px 26px rgba(16,24,40,.08) !important; }
+  #pptxHolder { overflow: visible; }
+
+  #dropzone { border: 1.5px dashed var(--line-strong); border-radius: 20px; width: 720px; max-width: 96vw;
+              min-height: 440px; margin: auto; display: flex; flex-direction: column;
+              align-items: center; justify-content: center; background: var(--surface);
+              color: var(--ink-3); cursor: pointer;
+              transition: transform .18s ease, box-shadow .18s ease,
+              border-color .18s ease, background .18s ease; box-shadow: var(--shadow-sm); }
+  #dropzone:hover, #dropzone.over { border-color: var(--brand); border-style: solid;
+              background: var(--hover-soft); box-shadow: 0 10px 30px rgba(43,110,246,.10);
+              transform: translateY(-2px); }
+  #dropzone .big { width: 76px; height: 76px; border-radius: 22px; background: var(--brand-soft);
+                   display: flex; align-items: center; justify-content: center;
+                   margin-bottom: 22px; transition: transform .18s ease; }
+  #dropzone:hover .big, #dropzone.over .big { transform: scale(1.06); }
+  #dropzone .t1 { font-size: 17px; color: var(--ink); font-weight: 600; margin-bottom: 8px; }
+  #dropzone .t2 { font-size: 13px; color: var(--ink-3); line-height: 1.7; text-align: center;
+                  padding: 0 24px; }
+  #dropzone .fmt { margin-top: 20px; display: flex; gap: 8px; }
+  #dropzone .fmt span { background: var(--chip); color: var(--ink-2); border: 1px solid var(--line);
+                        padding: 4px 11px; border-radius: 7px; font-size: 12px; font-weight: 500; }
+
+  .statusbar { background: var(--surface); border-top: 1px solid var(--line);
+               color: var(--ink-3); font-size: 12px; padding: 8px 20px;
+               display: flex; align-items: center; gap: 14px; min-height: 38px; }
+  .statusbar .st { color: var(--ink-2); white-space: nowrap; overflow: hidden;
+                   text-overflow: ellipsis; min-width: 0; flex: 0 1 auto; }
+  .statusbar .st.err { color: var(--err); }
+  .statusbar .badge { background: var(--ok-soft); color: var(--ok); border-radius: 20px;
+                      padding: 3px 10px; font-weight: 500;
+                      display: inline-flex; align-items: center; gap: 6px; }
+  .statusbar .badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%;
+                              background: var(--ok); flex-shrink: 0; }
+  .statusbar .spacer { flex: 1; }
+
+  #player { position: fixed; inset: 0; background: #0B0D10; z-index: 99;
+            display: none; align-items: center; justify-content: center; }
+  #player.on { display: flex; }
+  #stage { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+  #stage .play-slide { transform-origin: center center; background: #fff; border-radius: 3px;
+                       box-shadow: 0 24px 80px rgba(0,0,0,.65); }
+  #playHud { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+             background: rgba(24,26,32,.72); backdrop-filter: blur(14px);
+             -webkit-backdrop-filter: blur(14px);
+             border: 1px solid rgba(255,255,255,.1); color: #fff; border-radius: 28px;
+             padding: 8px 14px; font-size: 13.5px; display: flex; gap: 6px; align-items: center;
+             box-shadow: 0 10px 34px rgba(0,0,0,.42); }
+  #playHud button { background: rgba(255,255,255,.08); border: none; color: #fff;
+                    font-size: 15px; cursor: pointer; min-width: 34px; height: 34px;
+                    border-radius: 20px; display: inline-flex; align-items: center;
+                    justify-content: center; padding: 0 10px; font-family: inherit;
+                    transition: background .15s; }
+  #playHud button:hover { background: rgba(255,255,255,.2); }
+  #playHud #playIdx { padding: 0 10px; letter-spacing: .02em; opacity: .9; }
+
+  /* 导出 PDF：只打印文档本身 */
+  @media print {
+    .topbar, .statusbar, #dropzone, #player { display: none !important; }
+    body { background: #fff; display: block; height: auto; }
+    main { display: block; padding: 0; overflow: visible; background: #fff; }
+    .panel { width: auto; max-width: none; border: none; box-shadow: none;
+             padding: 0; min-height: 0; border-radius: 0; }
+    #content { font-size: 12pt; }
+    #content h1 { font-size: 20pt; }
+    #content p { font-size: 11.5pt; line-height: 1.7; }
+    #content table { font-size: 10.5pt; page-break-inside: avoid; }
+  }
+
+  /* PPT 导出 PDF：一张幻灯片占一张横向纸，不要阴影和圆角 */
+  body.printing-ppt #content { font-size: 16px; }
+  body.printing-ppt #content .pptx-preview-wrapper { width: auto !important; }
+  body.printing-ppt #content .pptx-preview-slide-wrapper {
+    margin: 0 auto !important; box-shadow: none !important; border-radius: 0 !important;
+    overflow: hidden !important;
+    page-break-after: always; break-after: page;
+    page-break-inside: avoid; break-inside: avoid;
+  }
+  body.printing-ppt #content .pptx-preview-slide-wrapper:last-child {
+    page-break-after: auto; break-after: auto;
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo">
+    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden="true">
+      <circle cx="12" cy="12" r="8.4" stroke="#fff" stroke-width="2.9"
+              stroke-linecap="round" stroke-dasharray="43 9.8" transform="rotate(-48 12 12)"/>
+    </svg>
+  </div>
+  <div class="title">one-file-office<small data-i18n="subTitle">本地文档工具</small></div>
+  <span class="fname-chip" id="fname"></span>
+  <span class="spacer"></span>
+  <input type="file" id="fileInput" accept=".docx,.pdf,.pptx" style="display:none">
+  <div class="seg" id="langSeg">
+    <button type="button" data-lang="zh" class="on">中文</button>
+    <button type="button" data-lang="en">EN</button>
+  </div>
+  <button class="act icon" id="btnTheme" data-i18n-title="themeTitle" title="切换深浅色">☾</button>
+  <button class="act" id="btnOpen" data-i18n="open">打开文件</button>
+  <button class="act hidden" id="btnPlay" data-i18n="play">▶ 播放</button>
+  <button class="act primary hidden" id="btnPrint" data-i18n="print">导出 PDF</button>
+</div>
+
+<main>
+  <div id="dropzone">
+    <div class="big">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#2B6EF6"
+           stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/>
+        <path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h4"/>
+      </svg>
+    </div>
+    <div class="t1" data-i18n="drop1">拖入文件，或点击选择</div>
+    <div class="t2" data-i18n="drop2">Word 查阅/编辑 · PDF 查阅 · PPT 查阅/播放 · 导出 PDF</div>
+    <div class="fmt"><span>.docx</span><span>.pdf</span><span>.pptx</span></div>
+  </div>
+  <div class="panel doc hidden" id="docPanel"><div id="content"></div></div>
+</main>
+
+<div class="statusbar">
+  <span class="st" id="status" data-i18n="ready">就绪</span>
+  <span class="spacer"></span>
+  <span class="badge" data-i18n="badge">纯本地 · 文件不离开这台电脑</span>
+</div>
+
+<div id="player">
+  <div id="stage"></div>
+  <div id="playHud">
+    <button id="hudPrev">‹</button>
+    <span id="playIdx">1 / 1</span>
+    <button id="hudNext">›</button>
+    <button id="hudClose" data-i18n="close">✕ 退出</button>
+  </div>
+</div>
+
+<!--@VENDOR_MAMMOTH-->
+<!--@VENDOR_PPTX-->
+<!--@VENDOR_PDF-->
+<script id="pdfWorkerB64" type="text/plain"><!--@PDF_WORKER_B64--></script>
+
+<script>
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  let fileKind = null, fileName = '', fileBuffer = null, dirty = false;
+  let pdfDoc = null, pdfPageEls = [], pdfIO = null, pdfRendered = new Set();
+  let pptxViewer = null, slideW = 1280, slideH = 720;
+  let playItems = [], playIdx = 0;
+
+  // ---------- 语言 ----------
+  let LANG = 'zh';
+  const I18N = {
+    zh: {
+      subTitle: '本地文档工具', open: '打开文件', play: '▶ 播放', print: '导出 PDF',
+      close: '✕ 退出', drop1: '拖入文件，或点击选择',
+      drop2: 'Word 查阅/编辑 · PDF 查阅 · PPT 查阅/播放 · 导出 PDF',
+      badge: '纯本地 · 文件不离开这台电脑', ready: '就绪', themeTitle: '切换深浅色',
+      onlySupport: '仅支持 .docx / .pdf / .pptx',
+      confirmSwitch: '当前文档有未导出的修改，确定要换一个文件吗？',
+      opening: '正在打开…', readFail: '读取文件失败：{msg}',
+      noMammoth: 'Word 解析库没加载出来',
+      wordOpened: 'Word 已打开：正文可直接点击修改，改完点「导出 PDF」',
+      wordFail: '这个 Word 打不开：可能已损坏、被加密，或只是改了后缀名',
+      emptyDoc: '这个 Word 里没有可显示的正文',
+      pdfOpened: 'PDF 已打开：共 {n} 页', pdfFail: '这个 PDF 打不开：可能已损坏或被加密',
+      noPptx: 'PPT 渲染库没加载出来', pptOpened: 'PPT 已打开：共 {n} 页',
+      pptFail: '这个 PPT 渲染不出来：可能是加密文件或含不支持的格式',
+      printHint: '在打印对话框里把「目标」选成「另存为 PDF」，再点保存',
+      layingOut: '正在按 A4 横向排版，稍等…', printFail: '打印准备失败：{msg}',
+      dirtyMsg: '内容已修改 —— 点右上角「导出 PDF」可保存'
+    },
+    en: {
+      subTitle: 'Local document tool', open: 'Open file', play: '▶ Play', print: 'Export PDF',
+      close: '✕ Exit', drop1: 'Drop a file here, or click to choose',
+      drop2: 'Read / edit Word · Read PDF · Read / play PPT · Export PDF',
+      badge: 'Fully local · files never leave this device', ready: 'Ready',
+      themeTitle: 'Toggle light / dark',
+      onlySupport: 'Only .docx / .pdf / .pptx are supported',
+      confirmSwitch: 'This document has unsaved edits. Switch to another file anyway?',
+      opening: 'Opening…', readFail: 'Could not read the file: {msg}',
+      noMammoth: 'Word parser failed to load',
+      wordOpened: 'Word loaded — click the text to edit, then hit “Export PDF”',
+      wordFail: 'Cannot open this Word file: it may be damaged, encrypted, or mislabelled',
+      emptyDoc: 'This Word file has no readable body text',
+      pdfOpened: 'PDF loaded — {n} pages',
+      pdfFail: 'Cannot open this PDF: it may be damaged or encrypted',
+      noPptx: 'PPT renderer failed to load', pptOpened: 'Slides loaded — {n} pages',
+      pptFail: 'Cannot render this deck: it may be encrypted or use unsupported features',
+      printHint: 'In the print dialog, set Destination to “Save as PDF”, then save',
+      layingOut: 'Laying out for A4 landscape…', printFail: 'Print setup failed: {msg}',
+      dirtyMsg: 'Edited — use “Export PDF” to save'
+    }
+  };
+
+  function t(key, vars) {
+    const dict = I18N[LANG] || I18N.zh;
+    let s = dict[key] != null ? dict[key] : (I18N.zh[key] != null ? I18N.zh[key] : key);
+    if (vars) for (const k in vars) s = s.replace('{' + k + '}', vars[k]);
+    return s;
+  }
+
+  function applyLang(lang) {
+    LANG = lang === 'en' ? 'en' : 'zh';
+    document.documentElement.lang = LANG === 'zh' ? 'zh-CN' : 'en';
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      el.textContent = t(el.getAttribute('data-i18n'));
+    });
+    document.querySelectorAll('[data-i18n-title]').forEach(el => {
+      el.title = t(el.getAttribute('data-i18n-title'));
+    });
+    document.querySelectorAll('#langSeg button').forEach(b => {
+      b.classList.toggle('on', b.getAttribute('data-lang') === LANG);
+    });
+    if (lastKey) setStatus(t(lastKey, lastVars), lastErr);
+  }
+
+  // ---------- 主题 ----------
+  function applyTheme(theme) {
+    const th = theme === 'dark' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', th);
+    const b = $('btnTheme');
+    if (b) b.textContent = th === 'dark' ? '☀' : '☾';
+  }
+
+  function remember(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function recall(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+
+  // ---------- 状态栏 ----------
+  let lastKey = 'ready', lastVars = null, lastErr = false;
+
+  function say(key, vars, isErr) {
+    lastKey = key; lastVars = vars || null; lastErr = !!isErr;
+    setStatus(t(key, vars), !!isErr);
+  }
+
+  function setStatus(text, isErr) {
+    const el = $('status');
+    el.textContent = text;
+    el.title = text;
+    el.classList.toggle('err', !!isErr);
+  }
+
+  function showHome(msgKey, isErr) {
+    $('dropzone').classList.remove('hidden');
+    $('docPanel').classList.add('hidden');
+    ['btnPlay', 'btnPrint'].forEach(id => $(id).classList.add('hidden'));
+    const f = $('fname');
+    f.style.display = 'none';
+    f.classList.remove('dirty');
+    $('content').innerHTML = '';
+    fileKind = null;
+    dirty = false;
+    say(msgKey || 'ready', null, !!isErr);
+  }
+
+  function markDirty() {
+    dirty = true;
+    $('fname').classList.add('dirty');
+    say('dirtyMsg');
+  }
+
+  // ---------- 语言 / 主题切换 ----------
+  $('langSeg').addEventListener('click', e => {
+    const b = e.target.closest('button[data-lang]');
+    if (!b) return;
+    applyLang(b.getAttribute('data-lang'));
+    remember('docxlite-lang', LANG);
+  });
+
+  $('btnTheme').addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    remember('docxlite-theme', next);
+  });
+
+  // ---------- 打开文件 ----------
+  $('btnOpen').addEventListener('click', () => $('fileInput').click());
+  $('dropzone').addEventListener('click', () => $('fileInput').click());
+  $('fileInput').addEventListener('change', e => {
+    const f = e.target.files[0];
+    if (f) openFile(f);
+    e.target.value = '';
+  });
+  window.addEventListener('dragover', e => { e.preventDefault(); $('dropzone').classList.add('over'); });
+  window.addEventListener('dragleave', e => { if (e.relatedTarget === null) $('dropzone').classList.remove('over'); });
+  window.addEventListener('drop', e => {
+    e.preventDefault();
+    $('dropzone').classList.remove('over');
+    const f = e.dataTransfer.files[0];
+    if (!f) return;
+    if (/\.(docx|pdf|pptx)$/i.test(f.name)) openFile(f);
+    else say('onlySupport', null, true);
+  });
+
+  async function openFile(file) {
+    const ext = (file.name.split('.').pop() || '').toLowerCase();
+    if (!['docx', 'pdf', 'pptx'].includes(ext)) {
+      say('onlySupport', null, true);
+      return;
+    }
+    if (dirty && !confirm(t('confirmSwitch'))) return;
+
+    fileName = file.name;
+    say('opening');
+    try {
+      fileBuffer = await file.arrayBuffer();
+    } catch (e) {
+      say('readFail', { msg: e.message }, true);
+      return;
+    }
+
+    $('dropzone').classList.add('hidden');
+    $('docPanel').classList.remove('hidden');
+    $('docPanel').classList.toggle('wide', ext !== 'docx');
+    ['btnPlay', 'btnPrint'].forEach(id => $(id).classList.add('hidden'));
+    $('content').innerHTML = '';
+    $('content').contentEditable = 'false';
+    const chip = $('fname');
+    chip.textContent = fileName;
+    chip.title = fileName;
+    chip.style.display = 'inline-block';
+    chip.classList.remove('dirty');
+    dirty = false;
+    if (pdfIO) { pdfIO.disconnect(); pdfIO = null; }
+    if (pdfDoc) { try { pdfDoc.destroy(); } catch (e) {} pdfDoc = null; }
+
+    fileKind = ext;
+    if (ext === 'docx') await openDocx();
+    else if (ext === 'pdf') await openPdf();
+    else await openPptx();
+  }
+
+  // ---------- Word ----------
+  async function openDocx() {
+    if (!window.mammoth) { say('noMammoth', null, true); return; }
+    try {
+      const res = await mammoth.convertToHtml({ arrayBuffer: fileBuffer.slice(0) }, {
+        styleMap: [
+          "p[style-name='Title'] => h1:fresh",
+          "p[style-name='标题'] => h1:fresh",
+          "p[style-name='Subtitle'] => p.subtitle:fresh",
+          "p[style-name='Heading 1'] => h2:fresh",
+          "p[style-name='标题 1'] => h2:fresh",
+          "p[style-name='Heading 2'] => h3:fresh",
+          "p[style-name='标题 2'] => h3:fresh",
+          "p[style-name='Heading 3'] => h4:fresh",
+          "p[style-name='标题 3'] => h4:fresh",
+          "p[style-name='Heading 4'] => h4:fresh",
+          "p[style-name='标题 4'] => h4:fresh"
+        ],
+        convertImage: mammoth.images.imgElement(async img => {
+          const b64 = await img.read('base64');
+          return { src: 'data:' + img.contentType + ';base64,' + b64 };
+        }),
+      });
+      $('content').innerHTML = res.value || '<p style="color:var(--ink-3)">' + t('emptyDoc') + '</p>';
+      $('content').contentEditable = 'true';
+      $('btnPrint').classList.remove('hidden');
+      say('wordOpened');
+    } catch (e) {
+      say('wordFail', null, true);
+    }
+  }
+  $('content').addEventListener('input', () => { if (fileKind === 'docx') markDirty(); });
+  $('content').addEventListener('paste', e => {
+    const html = e.clipboardData && e.clipboardData.getData('text/html');
+    if (!html) return;
+    e.preventDefault();
+    const d = new DOMParser().parseFromString(html, 'text/html');
+    const ok = ['P','BR','B','STRONG','I','EM','U','S','H1','H2','H3','H4','UL','OL','LI',
+                'TABLE','THEAD','TBODY','TR','TD','TH','IMG','SPAN','DIV','BLOCKQUOTE','PRE','CODE'];
+    d.body.querySelectorAll('*').forEach(n => {
+      if (!ok.includes(n.tagName)) { n.replaceWith(...n.childNodes); return; }
+      [...n.attributes].forEach(a => {
+        const keep = (n.tagName === 'IMG' && a.name === 'src' && /^data:/.test(a.value));
+        if (!keep) n.removeAttribute(a.name);
+      });
+    });
+    document.execCommand('insertHTML', false, d.body.innerHTML);
+  });
+
+  // ---------- PDF ----------
+  async function openPdf() {
+    const box = document.createElement('div');
+    box.className = 'pdf-viewer';
+    $('content').appendChild(box);
+    okPdfWorker();
+    try {
+      pdfDoc = await pdfjsLib.getDocument({ data: new Uint8Array(fileBuffer.slice(0)) }).promise;
+      const v1 = (await pdfDoc.getPage(1)).getViewport({ scale: 1 });
+      const aspect = v1.height / v1.width;
+      const w = box.clientWidth || 800;
+      pdfPageEls = [];
+      pdfRendered = new Set();
+      for (let i = 0; i < pdfDoc.numPages; i++) {
+        const el = document.createElement('div');
+        el.className = 'pdf-page';
+        el.dataset.page = i;
+        el.style.height = Math.round(w * aspect) + 'px';
+        el.innerHTML = '<div class="ph">第 ' + (i + 1) + ' 页</div>';
+        box.appendChild(el);
+        pdfPageEls.push(el);
+      }
+      pdfIO = new IntersectionObserver(es => {
+        es.forEach(e => {
+          const i = +e.target.dataset.page;
+          if (e.isIntersecting) renderPdfPage(i); else clearPdfPage(i);
+        });
+      }, { rootMargin: '400px 0px' });
+      pdfPageEls.forEach(el => pdfIO.observe(el));
+      // 首屏不观察器：直接画前两页，避免等 IntersectionObserver 回调
+      requestAnimationFrame(() => {
+        renderPdfPage(0);
+        if (pdfPageEls.length > 1) renderPdfPage(1);
+      });
+      playItems = Array.from({ length: pdfDoc.numPages }, (_, i) => ({ type: 'pdf', page: i }));
+      $('btnPlay').classList.remove('hidden');
+      say('pdfOpened', { n: pdfDoc.numPages });
+    } catch (e) {
+      say('pdfFail', null, true);
+    }
+  }
+
+  function okPdfWorker() {
+    if (pdfjsLib.GlobalWorkerOptions.workerSrc) return;
+    try {
+      const b64 = $('pdfWorkerB64').textContent.trim();
+      const bin = atob(b64);
+      const u8 = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+      pdfjsLib.GlobalWorkerOptions.workerSrc =
+        URL.createObjectURL(new Blob([u8], { type: 'text/javascript' }));
+    } catch (e) { /* 退回主线程渲染 */ }
+  }
+
+  async function renderPdfPage(i) {
+    const el = pdfPageEls[i];
+    if (!el || pdfRendered.has(i)) return;
+    pdfRendered.add(i);
+    try {
+      const page = await pdfDoc.getPage(i + 1);
+      const vp1 = page.getViewport({ scale: 1 });
+      const cssScale = (el.clientWidth || 800) / vp1.width;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const vp = page.getViewport({ scale: cssScale * dpr });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.floor(vp.width);
+      canvas.height = Math.floor(vp.height);
+      await page.render({ canvasContext: canvas.getContext('2d', { alpha: false }), viewport: vp }).promise;
+      el.innerHTML = '';
+      el.appendChild(canvas);
+      // 文字层（选中复制）
+      const tl = document.createElement('div');
+      tl.className = 'textLayer';
+      tl.style.setProperty('--scale-factor', String(cssScale));
+      el.appendChild(tl);
+      try {
+        const tc = await page.getTextContent();
+        const task = pdfjsLib.renderTextLayer({
+          textContent: tc,
+          container: tl,
+          viewport: page.getViewport({ scale: cssScale }),
+          textDivs: [],
+        });
+        if (task && task.promise) await task.promise;
+      } catch (e2) { tl.remove(); }
+    } catch (e) {
+      pdfRendered.delete(i);
+      el.innerHTML = '<div class="ph">第 ' + (i + 1) + ' 页渲染失败</div>';
+    }
+  }
+
+  function clearPdfPage(i) {
+    const el = pdfPageEls[i];
+    if (!el || !pdfRendered.has(i)) return;
+    pdfRendered.delete(i);
+    el.innerHTML = '<div class="ph">第 ' + (i + 1) + ' 页</div>';
+  }
+
+  // ---------- PPT ----------
+  async function openPptx() {
+    if (!window.pptxPreviewLib) { say('noPptx', null, true); return; }
+    try {
+      const size = await pptxSlideSize(fileBuffer);
+      if (size) { slideW = size.w; slideH = size.h; }
+    } catch (e) { /* 用默认 16:9 */ }
+
+    const holder = document.createElement('div');
+    holder.id = 'pptxHolder';
+    holder.style.width = '100%';
+    $('content').appendChild(holder);
+    try {
+      if (pptxViewer) { try { pptxViewer.destroy(); } catch (e) {} }
+      const w = Math.max(320, holder.clientWidth - 4);
+      const hw = Math.round(w * (slideH / slideW));
+      pptxViewer = pptxPreviewLib.init(holder, { width: w, height: hw, mode: 'list' });
+      await pptxViewer.preview(fileBuffer.slice(0));
+      buildPptPlayItems(holder);
+      $('btnPlay').classList.remove('hidden');
+      $('btnPrint').classList.remove('hidden');
+      say('pptOpened', { n: playItems.length });
+    } catch (e) {
+      say('pptFail', null, true);
+    }
+  }
+
+  function buildPptPlayItems(holder) {
+    let cand = Array.from(holder.querySelectorAll('.pptx-preview-slide-wrapper'));
+    if (!cand.length) cand = Array.from(holder.querySelectorAll('[class*="slide-wrapper"]'));
+    cand = cand.filter(el => !cand.some(o => o !== el && o.contains(el)));
+    playItems = cand.map(el => ({
+      type: 'pptx-dom', el,
+      w: el.offsetWidth || 1000, h: el.offsetHeight || 562,
+    }));
+  }
+
+  // 从 pptx 的 presentation.xml 读画布尺寸，判断 4:3 / 16:9
+  async function pptxSlideSize(buf) {
+    const u8 = new Uint8Array(buf);
+    const dv = new DataView(buf);
+    let eocd = -1;
+    const start = Math.max(0, u8.length - 66000);
+    for (let i = u8.length - 22; i >= start; i--) {
+      if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+    }
+    if (eocd < 0) return null;
+    const count = dv.getUint16(eocd + 10, true);
+    let off = dv.getUint32(eocd + 16, true);
+    for (let k = 0; k < count; k++) {
+      if (dv.getUint32(off, true) !== 0x02014b50) break;
+      const nameLen = dv.getUint16(off + 28, true);
+      const extraLen = dv.getUint16(off + 30, true);
+      const cmtLen = dv.getUint16(off + 32, true);
+      const method = dv.getUint16(off + 10, true);
+      const compSize = dv.getUint32(off + 20, true);
+      const lho = dv.getUint32(off + 42, true);
+      const name = new TextDecoder().decode(u8.subarray(off + 46, off + 46 + nameLen));
+      if (name === 'ppt/presentation.xml') {
+        const lNameLen = dv.getUint16(lho + 26, true);
+        const lExtra = dv.getUint16(lho + 28, true);
+        const ds = lho + 30 + lNameLen + lExtra;
+        const raw = u8.subarray(ds, ds + compSize);
+        let xml;
+        if (method === 0) {
+          xml = new TextDecoder().decode(raw);
+        } else {
+          const inflate = new DecompressionStream('deflate-raw');
+          const ab = await new Response(new Blob([raw]).stream().pipeThrough(inflate)).arrayBuffer();
+          xml = new TextDecoder().decode(ab);
+        }
+        const m = xml.match(/<p:sldSz[^>]*cx="(\d+)"[^>]*cy="(\d+)"/);
+        if (m) return { w: +m[1], h: +m[2] };
+        return null;
+      }
+      off += 46 + nameLen + extraLen + cmtLen;
+    }
+    return null;
+  }
+
+  // ---------- 导出 PDF（走浏览器打印） ----------
+  $('btnPrint').addEventListener('click', async () => {
+    if (fileKind === 'docx') {
+      say('printHint');
+      setTimeout(() => window.print(), 120);
+      return;
+    }
+    if (fileKind === 'pptx') await printPptx();
+  });
+
+  // PPT 打印：按 A4 横向的可用宽度重新排版一遍，保证一页占一张纸
+  let pptRestoreW = 0;
+
+  async function printPptx() {
+    if (!pptxViewer || !fileBuffer) return;
+    if (document.body.classList.contains('printing-ppt')) cleanupPptPrint();
+
+    say('layingOut');
+    const holder = document.getElementById('pptxHolder');
+    pptRestoreW = holder ? Math.max(320, holder.clientWidth - 4) : 960;
+
+    const paper = document.createElement('style');
+    paper.id = 'pptPaperCss';
+    paper.textContent = '@page { size: A4 landscape; margin: 8mm; }';
+    document.head.appendChild(paper);
+    document.body.classList.add('printing-ppt');
+
+    try {
+      // A4 横向去掉 8mm 边距后约 1062 × 729 px；按高度反推宽度，避免超高溢出多打空白页
+      const fitW = Math.min(1062, Math.max(320, Math.round(729 * (slideW / slideH))));
+      await renderPptxAt(fitW);
+      say('printHint');
+      setTimeout(() => window.print(), 260);
+    } catch (e) {
+      cleanupPptPrint();
+      say('printFail', { msg: e.message }, true);
+    }
+  }
+
+  function cleanupPptPrint() {
+    document.body.classList.remove('printing-ppt');
+    const c = document.getElementById('pptPaperCss');
+    if (c) c.remove();
+    if (pptRestoreW > 0 && fileBuffer) {
+      const w = pptRestoreW;
+      pptRestoreW = 0;
+      renderPptxAt(w)
+        .then(() => say('pptOpened', { n: playItems.length }))
+        .catch(() => {});
+    }
+  }
+  window.addEventListener('afterprint', cleanupPptPrint);
+
+  async function renderPptxAt(width) {
+    if (!window.pptxPreviewLib) throw new Error('PPT 渲染库没加载出来');
+    const old = document.getElementById('pptxHolder');
+    const holder = document.createElement('div');
+    holder.id = 'pptxHolder';
+    holder.style.width = document.body.classList.contains('printing-ppt') ? width + 'px' : '100%';
+    if (old && old.parentNode) old.parentNode.replaceChild(holder, old);
+    else $('content').appendChild(holder);
+    if (pptxViewer) { try { pptxViewer.destroy(); } catch (e) {} }
+    const hw = Math.round(width * (slideH / slideW));
+    pptxViewer = pptxPreviewLib.init(holder, { width: width, height: hw, mode: 'list' });
+    await pptxViewer.preview(fileBuffer.slice(0));
+    buildPptPlayItems(holder);
+  }
+
+  // ---------- 放映 ----------
+  $('btnPlay').addEventListener('click', openPlay);
+  $('hudPrev').addEventListener('click', e => { e.stopPropagation(); playPrev(); });
+  $('hudNext').addEventListener('click', e => { e.stopPropagation(); playNext(); });
+  $('hudClose').addEventListener('click', e => { e.stopPropagation(); closePlay(); });
+  $('stage').addEventListener('click', () => playNext());
+
+  function openPlay() {
+    if (!playItems.length) return;
+    playIdx = 0;
+    $('player').classList.add('on');
+    showPlayItem();
+  }
+  function closePlay() { $('player').classList.remove('on'); }
+  function playNext() { playIdx = (playIdx + 1) % playItems.length; showPlayItem(); }
+  function playPrev() { playIdx = (playIdx - 1 + playItems.length) % playItems.length; showPlayItem(); }
+
+  async function showPlayItem() {
+    const item = playItems[playIdx];
+    const stage = $('stage');
+    $('playIdx').textContent = (playIdx + 1) + ' / ' + playItems.length;
+    if (item.type === 'pdf') { await showPdfInStage(item.page); return; }
+    if (item.type === 'pptx-dom') {
+      stage.innerHTML = '';
+      const holder = document.createElement('div');
+      holder.className = 'play-slide';
+      holder.style.width = item.w + 'px';
+      holder.style.height = item.h + 'px';
+      const clone = item.el.cloneNode(true);
+      clone.style.margin = '0';
+      clone.style.transform = 'none';
+      holder.appendChild(clone);
+      const s = Math.min(window.innerWidth * 0.96 / item.w, window.innerHeight * 0.96 / item.h);
+      holder.style.transform = 'scale(' + s + ')';
+      stage.appendChild(holder);
+    }
+  }
+
+  async function showPdfInStage(n) {
+    const page = await pdfDoc.getPage(n + 1);
+    const vp1 = page.getViewport({ scale: 1 });
+    const s = Math.min(window.innerWidth * 0.94 / vp1.width, window.innerHeight * 0.92 / vp1.height);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const vp = page.getViewport({ scale: s * dpr });
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.floor(vp.width);
+    canvas.height = Math.floor(vp.height);
+    canvas.style.width = Math.round(vp1.width * s) + 'px';
+    canvas.style.height = Math.round(vp1.height * s) + 'px';
+    canvas.style.borderRadius = '3px';
+    canvas.style.boxShadow = '0 24px 80px rgba(0,0,0,.65)';
+    await page.render({ canvasContext: canvas.getContext('2d', { alpha: false }), viewport: vp }).promise;
+    $('stage').innerHTML = '';
+    $('stage').appendChild(canvas);
+  }
+
+  document.addEventListener('keydown', e => {
+    if (!$('player').classList.contains('on')) return;
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); playNext(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); playPrev(); }
+    else if (e.key === 'Escape') closePlay();
+    else if (e.key === 'Home') { playIdx = 0; showPlayItem(); }
+    else if (e.key === 'End') { playIdx = playItems.length - 1; showPlayItem(); }
+  });
+
+  window.addEventListener('beforeunload', e => {
+    if (dirty) { e.preventDefault(); e.returnValue = ''; }
+  });
+
+  // 全局拖放兜底
+  document.addEventListener('drop', e => e.preventDefault());
+  document.addEventListener('dragover', e => e.preventDefault());
+
+  // 启动：默认浅色 + 中文，按上次的选择恢复
+  applyTheme(recall('docxlite-theme') || 'light');
+  applyLang(recall('docxlite-lang') || 'zh');
+})();
+</script>
+</body>
+</html>
