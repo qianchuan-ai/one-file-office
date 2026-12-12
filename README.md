@@ -4,6 +4,8 @@
 
 双击就能用。不用装 Office，不用装 Python，不用联网，不用注册，不往任何服务器传东西。
 
+**[下载 one-file-office.html](https://github.com/qianchuan-ai/one-file-office/releases/latest/download/one-file-office.html)**（3.4 MB）
+
 ![浅色界面](screenshots/light-zh.png)
 
 ---
@@ -18,7 +20,7 @@
 
 ## 怎么用
 
-1. 下载 `one-file-office.html`
+1. 下载 [`one-file-office.html`](https://github.com/qianchuan-ai/one-file-office/releases/latest/download/one-file-office.html)（也可以从仓库根目录直接拿）
 2. 双击，用 Chrome / Edge / Firefox 打开
 3. 把文件拖进去，或者点一下选文件
 
